@@ -1,0 +1,26 @@
+CREATE DATABASE student_ukm;
+
+USE student_ukm;
+
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    nim VARCHAR(20) UNIQUE NOT NULL,
+    phone VARCHAR(20)
+);
+
+CREATE TABLE ukm (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    contact VARCHAR(50)
+);
+
+-- Relationship (Student joins UKM)
+CREATE TABLE student_ukm (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT,
+    ukm_id INT,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    FOREIGN KEY (ukm_id) REFERENCES ukm(id) ON DELETE CASCADE
+);
